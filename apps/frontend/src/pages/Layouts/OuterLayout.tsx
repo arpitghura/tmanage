@@ -1,58 +1,49 @@
 "use client";
-import React from "react";
-import { COOKIE_AUTH_TOKEN_KEY, USER_ID } from "@/lib/constants";
-import cookies from "js-cookie";
-import PublicLayout from "./PublicLayout";
+
+import { useEffect } from "react";
+import type { ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { useAppSelector } from "@/lib/hooks";
+import { canAccessRoute, isProtectedRoute } from "@/utils/roleBasedRoutes";
 import ProtectedLayout from "./ProtectedLayout";
+import PublicLayout from "./PublicLayout";
 
 interface Props {
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
-// const OuterLayout: React.FC<Props> = ({ children }) => {
-//   let userId;
-//   let isLogin = false;
+const AUTH_PAGES = ["/signin", "/signup", "/reset-password"];
 
-//   const token = useAppSelector((state) => state.session.token);
-//   const isLoggedIn = useAppSelector((state) => state.session.isLoggedIn);
+const OuterLayout = ({ children }: Props) => {
+  const router = useRouter();
+  const pathname = usePathname();
+  const { token, isLoggedIn } = useAppSelector((state) => state.session);
+  const role = useAppSelector((state) => state.user.role);
+  const isAuthenticated = Boolean(token && isLoggedIn);
+  const requiresAuthentication = isProtectedRoute(pathname);
+  const shouldRedirectToSignIn = !isAuthenticated && requiresAuthentication;
+  const shouldRedirectHome =
+    isAuthenticated &&
+    (AUTH_PAGES.includes(pathname) ||
+      (requiresAuthentication && !canAccessRoute(role, pathname)));
 
-//   useEffect(() => {
-//     userId = cookies.get(USER_ID) || "";
-//     isLogin =
-//       token !== null &&
-//       token !== undefined &&
-//       token !== "" &&
-//       userId !== "" &&
-//       userId !== null &&
-//       userId !== undefined;
-//   }, [isLoggedIn, token]);
+  useEffect(() => {
+    if (shouldRedirectToSignIn) {
+      router.replace("/signin");
+    } else if (shouldRedirectHome) {
+      router.replace("/");
+    }
+  }, [router, shouldRedirectHome, shouldRedirectToSignIn]);
 
-//   // useEffect(() => {
-//   //   token = cookies.get(COOKIE_AUTH_TOKEN_KEY);
-//   //   userId = cookies.get(USER_ID) || "";
-//   //   isLogin = token !== null && token !== undefined && token !== "" && userId !== "" && userId !== null && userId !== undefined;
-//   // }, [isLogin, cookies, token, userId]);
+  if (shouldRedirectToSignIn || shouldRedirectHome) {
+    return null;
+  }
 
-//   return isLoggedIn ? (
-//     <ProtectedLayout>{children}</ProtectedLayout>
-//   ) : (
-//     <PublicLayout>{children}</PublicLayout>
-//   );
-// };
-
-// New Below Version is written by ChatGPT
-
-const OuterLayout: React.FC<Props> = ({ children }) => {
-  const token = useAppSelector((state) => state.session.token);
-  const isLoggedIn = useAppSelector((state) => state.session.isLoggedIn);
-
-  return token && isLoggedIn ? (
+  return isAuthenticated ? (
     <ProtectedLayout>{children}</ProtectedLayout>
   ) : (
     <PublicLayout>{children}</PublicLayout>
   );
 };
-
 
 export default OuterLayout;

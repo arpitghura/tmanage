@@ -79,18 +79,15 @@ export function SignIn() {
       return;
     }
 
-    console.log(formData);
-
     try {
       const response = await loginUser(formData).unwrap();
-      console.log(response, "res");
 
-      if (response.statusCode === "0") {
+      if (response?.data?.token && response?.data?.userId) {
         setLoginError(false);
         setErrorMessage("");
-        const token:string = response.data.token;
-        const userId:string = response.data.userId;
-        const role:string = response.data.role;
+        const token: string = response.data.token;
+        const userId: string = response.data.userId;
+        const role: string = response.data.role;
         dispatch(updateLoginDetails({
           token: token,
           isLoggedIn: true
@@ -106,13 +103,24 @@ export function SignIn() {
           email: formData.email,
           role: role
         }));
-        router.push("/dashboard");
-      } else if (response.statusCode === "1") {
+        router.replace("/dashboard");
+      } else {
         setLoginError(true);
-        setErrorMessage(response.message);
+        setErrorMessage(response?.message || "Sign in failed. Please try again.");
       }
     } catch (error) {
-      console.log(error);
+      const apiError = error as {
+        data?: { message?: string };
+        error?: string;
+        message?: string;
+      };
+      setLoginError(true);
+      setErrorMessage(
+        apiError.data?.message ||
+          apiError.error ||
+          apiError.message ||
+          "Unable to sign in. Please check your connection and try again."
+      );
     }
     finally{
       setIsLoading(false);

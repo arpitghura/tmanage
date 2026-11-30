@@ -5,13 +5,15 @@ import { Card, CardContent } from "@/components/ui/card";
 import { FiMinimize2, FiFileText, FiUsers, FiUserCheck, FiFilter, FiMoreHorizontal, FiTwitter, FiLinkedin, FiYoutube } from 'react-icons/fi';
 import { IconType } from 'react-icons';
 import { useRouter } from 'next/navigation';
-import { Navbar } from '@/components/Navigation';
+import { useAppSelector } from '@/lib/hooks';
 
 const HomePage = () => {
   const router = useRouter();
+  const { token, isLoggedIn } = useAppSelector((state) => state.session);
+  const isAuthenticated = Boolean(token && isLoggedIn);
 
-  const handlegotoRegister = () => {
-    router.push("/signin");
+  const handleGetStarted = () => {
+    router.push(isAuthenticated ? "/dashboard" : "/signin");
   }
 
   const handleNavigateToFeatures = () => {
@@ -27,7 +29,9 @@ const HomePage = () => {
             Streamline your team's tasks and manage projects effortlessly.
           </p>
           <div className="flex justify-center space-x-4">
-            <Button size="lg" onClick={handlegotoRegister}>Get Started</Button>
+            <Button size="lg" onClick={handleGetStarted}>
+              {isAuthenticated ? "Go to Dashboard" : "Get Started"}
+            </Button>
             <Button size="lg" variant="outline" onClick={handleNavigateToFeatures}>Explore</Button>
           </div>
         </section>

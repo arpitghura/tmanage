@@ -2,9 +2,6 @@ import React, { useEffect } from "react";
 import {
   Search,
   Plus,
-  Share2,
-  Trash2,
-  MoreHorizontal,
   User,
   Mail,
   LayoutDashboard,
@@ -29,7 +26,7 @@ import { useRouter } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { COOKIE_AUTH_TOKEN_KEY, USER_ID } from "@/lib/constants";
 import cookies from "js-cookie";
-import { resetLoginDetails, updateLoginDetails } from "@/redux/slices/sessionSlice";
+import { resetLoginDetails } from "@/redux/slices/sessionSlice";
 import { useLogoutUserByTokenMutation } from "@/redux/queries/login.query";
 import { useGetUserDataQuery } from "@/redux/queries/user.query";
 import { resetUserDetails, updateUserDetails } from "@/redux/slices/userSlice";
@@ -58,8 +55,6 @@ const TopBar = () => {
 
   const {
     data: userData,
-    error,
-    isLoading,
   } = useGetUserDataQuery(storedUserData.userId as string, {
     skip: !storedUserData.userId,
   });
@@ -77,7 +72,7 @@ const TopBar = () => {
         })
       );
     }
-  }, [userData]);
+  }, [dispatch, userData]);
 
   const handleLogout = async () => {
     const data = await logoutUser(token).unwrap();

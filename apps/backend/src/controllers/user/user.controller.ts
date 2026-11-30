@@ -1,4 +1,4 @@
-import express, { Request, Response, NextFunction, Router } from 'express';
+import express, { Request, Response, NextFunction, RequestHandler, Router } from 'express';
 import Controller from '../../interfaces/controller.interface';
 import { Auth } from '../../middlewares/auth.middleware';
 import { BaseController } from '../BaseController';
@@ -14,7 +14,7 @@ export class UserController extends BaseController implements Controller {
   public path: string = '/users';
   public router: Router = express.Router();
   public auth = new Auth();
-  public authMiddleware = this.auth.authMiddleware;
+  public authMiddleware: RequestHandler = this.auth.authMiddleware;
   private userService = new UserService();
 
   constructor() {

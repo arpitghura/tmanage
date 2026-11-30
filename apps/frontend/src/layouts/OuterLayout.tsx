@@ -16,7 +16,7 @@ const AUTH_PAGES = ["/signin", "/signup", "/reset-password"];
 
 const OuterLayout = ({ children }: Props) => {
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/";
   const { token, isLoggedIn } = useAppSelector((state) => state.session);
   const role = useAppSelector((state) => state.user.role);
   const isAuthenticated = Boolean(token && isLoggedIn);

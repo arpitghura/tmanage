@@ -1,6 +1,5 @@
 import nodemailer from 'nodemailer';
-import { SMTP_DETAILS } from '../../config';
-import { FROM_ADDRESS, SMTP_HOST, SMTP_PASSWORD, SMTP_PORT, SMTP_USER, env } from '../../env';
+import { env } from '../../env';
 
 interface EmailAttachmentData {
   email: string | string[];
@@ -22,8 +21,8 @@ export class EmailAttachmentService {
     return new Promise(async (resolve, reject) => {
       let transporter = nodemailer.createTransport({
         // @ts-ignore
-        host: SMTP_HOST,
-        port: SMTP_PORT,
+        host: env.smtpHost,
+        port: env.smtpPort,
         pool: true,
         tls: {
           rejectUnauthorized: false,
@@ -37,10 +36,10 @@ export class EmailAttachmentService {
 
       transporter.sendMail(
         {
-          from: FROM_ADDRESS,
+          from: env.fromAddress,
           to: data.email,
-          cc: SMTP_DETAILS[env.databaseEnvironment].CC,
-          bcc: SMTP_DETAILS[env.databaseEnvironment].BCC,
+          cc: env.smtpCC,
+          bcc: env.smtpBCC,
           subject: data.subject,
           text: data.text,
           html: data.html,
@@ -72,8 +71,8 @@ export class EmailAttachmentService1 {
     return new Promise(async (resolve, reject) => {
       let transporter = nodemailer.createTransport({
         // @ts-ignore
-        host: SMTP_HOST,
-        port: SMTP_PORT,
+        host: env.smtpHost,
+        port: env.smtpPort,
         pool: true,
         tls: {
           rejectUnauthorized: false,
@@ -87,10 +86,10 @@ export class EmailAttachmentService1 {
 
       transporter.sendMail(
         {
-          from: FROM_ADDRESS,
+          from: env.fromAddress,
           to: data.email,
-          cc: SMTP_DETAILS[env.databaseEnvironment].CC,
-          bcc: SMTP_DETAILS[env.databaseEnvironment].BCC,
+          cc: env.smtpCC,
+          bcc: env.smtpBCC,
           subject: data.subject,
           text: data.text,
           html: data.html,
@@ -117,8 +116,8 @@ export class EmailOneAttachmentService {
     return new Promise(async (resolve, reject) => {
       let transporter = nodemailer.createTransport({
         // @ts-ignore
-        host: SMTP_HOST,
-        port: SMTP_PORT,
+        host: env.smtpHost,
+        port: env.smtpPort,
         pool: true,
         tls: {
           rejectUnauthorized: false,
@@ -132,10 +131,10 @@ export class EmailOneAttachmentService {
 
       transporter.sendMail(
         {
-          from: FROM_ADDRESS,
+          from: env.fromAddress,
           to: data.email,
-          cc: SMTP_DETAILS[env.databaseEnvironment].CC,
-          bcc: SMTP_DETAILS[env.databaseEnvironment].BCC,
+          cc: env.smtpCC,
+          bcc: env.smtpBCC,
           subject: data.subject,
           text: data.text,
           html: data.html,

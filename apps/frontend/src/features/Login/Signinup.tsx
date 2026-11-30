@@ -4,6 +4,7 @@ import { SignIn } from "./SignIn";
 import { SignUp } from "./SignUp";
 import { useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
+import Image from "next/image";
 
 export const SignInSignUp = () => {
 
@@ -29,8 +30,12 @@ export const SignInSignUp = () => {
           height="1080"
           className="h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
         /> */}
-        <img
+        <Image
           src="https://placehold.co/1920x1080"
+          alt=""
+          width={1920}
+          height={1080}
+          unoptimized
           className="h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
         />
       </div>

@@ -31,17 +31,6 @@ import {
 } from "../ui/select";
 import { TableSkeleton } from "./Loading";
 
-type Task = {
-  id: string;
-  title: string;
-  status: "Pending" | "Completed" | "In Progress" | "Progress";
-  lastUpdated: string;
-};
-
-interface DynamicTaskTableProps {
-  tasks: AllTaskByUserType[];
-}
-
 const columns: ColumnDef<AllTaskByUserType>[] = [
   {
     id: "select",
@@ -166,8 +155,7 @@ export default function DynamicTaskTable() {
   // }, [globalFilter]);
 
   if (tasksLoading) return <TableSkeleton />;
-  // @ts-ignore
-  if (tasksError) return <div>Error: {tasksError?.message}</div>;
+  if (tasksError) return <div>Error: {JSON.stringify(tasksError)}</div>;
 
   if (allTasksData.length === 0) {
     return (

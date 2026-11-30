@@ -1,4 +1,4 @@
-import express, { NextFunction, Router, Request, Response } from 'express';
+import express, { NextFunction, Router, Request, Response, RequestHandler } from 'express';
 import Controller from '../../interfaces/controller.interface';
 import { Auth } from '../../middlewares/auth.middleware';
 import { BaseController } from '../BaseController';
@@ -16,7 +16,7 @@ export class TeamController extends BaseController implements Controller {
   public path: string = '/team';
   public router: Router = Router();
   public auth = new Auth();
-  public authMiddleware = this.auth.OrgAuthMiddleware;
+  public authMiddleware: RequestHandler = this.auth.OrgAuthMiddleware;
   private teamService = new TeamService();
 
   constructor() {

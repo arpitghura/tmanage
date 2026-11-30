@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { selectWorkspace } from "@/redux/slices/userSlice";
 import { useGetWorkspacesQuery, type Workspace } from "@/redux/queries/workspace.query";
@@ -8,7 +8,10 @@ const WorkspaceSwitcher = () => {
   const userId = useAppSelector((state) => state.user.userId || "");
   const selectedWorkspaceId = useAppSelector((state) => state.user.selectedWorkspaceId || "");
   const { data, isLoading, isError } = useGetWorkspacesQuery(userId, { skip: !userId });
-  const workspaces = data?.statusCode === "0" ? data.data : [];
+  const workspaces = useMemo(
+    () => (data?.statusCode === "0" ? data.data : []),
+    [data]
+  );
 
   useEffect(() => {
     if (workspaces.length === 0) return;

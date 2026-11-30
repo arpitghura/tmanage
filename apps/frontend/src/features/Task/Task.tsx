@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { useTaskByIdMutation } from "@/redux/queries/task.query";
+import { useTaskByIdQuery } from "@/redux/queries/task.query";
 import { useEffect, useState } from "react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -30,21 +30,18 @@ const getStatusColor = (status: string | undefined) => {
 export const TaskCard: React.FC<TaskCardProp> = ({ taskId }) => {
   const [taskDetails, setTaskDetails] = useState<AllTaskByUserType>();
   const router = useRouter();
-  const [triggerTaskByIdMutation] = useTaskByIdMutation();
+  const { data } = useTaskByIdQuery(taskId);
 
   useEffect(() => {
-    const fetchData = async () => {
-      const { data } = await triggerTaskByIdMutation(taskId);
-      if (data.statusCode === "0") {
-        setTaskDetails(data.data);
-      } else {
-        toast.error(data.message);
-        router.back();
-      }
-      console.log("api data", data);
-    };
-    fetchData();
-  }, [taskId, triggerTaskByIdMutation]);
+    if (!data) return;
+
+    if (data.statusCode === "0") {
+      setTaskDetails(data.data);
+    } else {
+      toast.error(data.message);
+      router.back();
+    }
+  }, [data, router]);
 
   return (
     <div className="p-4">

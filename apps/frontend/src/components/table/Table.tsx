@@ -23,7 +23,6 @@ import {
   ChevronRight,
   ListFilter,
   User,
-  Cross,
   X,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";

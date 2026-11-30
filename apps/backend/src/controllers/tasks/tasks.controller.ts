@@ -1,4 +1,4 @@
-import express, { Router } from 'express';
+import express, { RequestHandler, Router } from 'express';
 import { Auth } from '../../middlewares/auth.middleware';
 import Controller from '../../interfaces/controller.interface';
 import { BaseController } from '../BaseController';
@@ -14,7 +14,7 @@ export class TasksController extends BaseController implements Controller {
   public path: string = '/tasks';
   public router: Router = express.Router();
   public auth = new Auth();
-  public authMiddleware = this.auth.authMiddleware;
+  public authMiddleware: RequestHandler = this.auth.authMiddleware;
   private taskService = new TaskService();
   constructor() {
     super();

@@ -86,7 +86,7 @@ import { canAccessRoute } from "@/utils/roleBasedRoutes";
 
 const Sidebar = () => {
   const [isCollapsed, setIsCollapsed] = useState(true);
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
   const role = useAppSelector((state) => state.user.role);
 
   const menuItems = [

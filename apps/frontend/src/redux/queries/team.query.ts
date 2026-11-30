@@ -19,7 +19,7 @@ export const TeamQueries = createApi({
     // getTeam: builder.query<Team[], void>({
     // query: () => ''
     // }),
-    createTeam: builder.mutation<any, any>({
+    createTeam: builder.mutation<{ statusCode: string; message: string }, Record<string, unknown>>({
       query: (body) => ({
         url: "/create",
         method: "POST",

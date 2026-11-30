@@ -1,10 +1,11 @@
 import React from "react";
+import type { Control, FieldValues } from "react-hook-form";
 import FormInputField, { FormInputFieldTypes } from "./FormInputField";
 import { FormDropDownField } from "./FormDropDownField";
 
 interface FormInputsInterface {
   fields: FormInputFieldTypes[];
-  control: any;
+  control: Control<FieldValues>;
 }
 
 export const FormInputs = ({ fields, control }: FormInputsInterface) => {

@@ -28,8 +28,6 @@ import { X } from "lucide-react";
 import { MarkdownEditor } from "../MarkDownEditor/MarkDownEditor";
 import { useCreateTaskMutation } from "@/redux/queries/task.query";
 import { toast } from "react-toastify";
-import cookies from "js-cookie";
-import { COOKIE_AUTH_TOKEN_KEY } from "@/lib/constants";
 
 interface TaskFormData {
   title: string;
@@ -57,7 +55,6 @@ export const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
   });
 
   const { control, handleSubmit, reset } = form;
-  const token = cookies.get(COOKIE_AUTH_TOKEN_KEY);
   const [createTask] = useCreateTaskMutation();
 
   const onSubmit = async (data: TaskFormData) => {

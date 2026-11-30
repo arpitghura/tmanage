@@ -2,8 +2,9 @@
 import React from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { FiMinimize2, FiFileText, FiUsers, FiUserCheck, FiFilter, FiMoreHorizontal, FiTwitter, FiLinkedin, FiYoutube } from 'react-icons/fi';
+import { FiMinimize2, FiFileText, FiUsers, FiUserCheck, FiFilter, FiMoreHorizontal } from 'react-icons/fi';
 import { IconType } from 'react-icons';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useAppSelector } from '@/lib/hooks';
 
@@ -26,7 +27,7 @@ const HomePage = () => {
         <section className="text-center py-20">
           <h1 className="text-6xl font-bold mb-4">TManage</h1>
           <p className="text-xl text-gray-600 mb-8">
-            Streamline your team's tasks and manage projects effortlessly.
+            Streamline your team&apos;s tasks and manage projects effortlessly.
           </p>
           <div className="flex justify-center space-x-4">
             <Button size="lg" onClick={handleGetStarted}>
@@ -68,7 +69,7 @@ const HomePage = () => {
             <FeatureCard
               icon={<FiMoreHorizontal className="w-6 h-6" />}
               title="Many more are under development.."
-              description="We're constantly improving and adding new features."
+              description="We&apos;re constantly improving and adding new features."
             />
           </div>
         </section>
@@ -128,9 +129,9 @@ interface TestimonialCardProps {
 const TestimonialCard: React.FC<TestimonialCardProps> = ({ quote, name, role, avatar }) => (
   <Card>
     <CardContent className="p-6">
-      <p className="text-gray-600 mb-4">"{quote}"</p>
+      <p className="text-gray-600 mb-4">&quot;{quote}&quot;</p>
       <div className="flex items-center">
-        <img src={avatar} alt={name} className="w-8 h-8 rounded-full mr-2" />
+        <Image src={avatar} alt={name} width={32} height={32} unoptimized className="w-8 h-8 rounded-full mr-2" />
         <div>
           <p className="font-semibold">{name}</p>
           <p className="text-sm text-gray-600">{role}</p>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { GlobalProviders } from "../pages/Providers/GlobalProvider";
+import { GlobalProviders } from "@/providers/GlobalProvider";
 import { ToastContainer } from "react-toastify";
 
 import "@fontsource/roboto/100.css";
@@ -10,7 +10,7 @@ import "@fontsource/roboto/500.css";
 import "@fontsource/roboto/700.css";
 import "react-toastify/dist/ReactToastify.css";
 import { TopLoader } from "@/components/TopLoader";
-import OuterLayout from "@/pages/Layouts/OuterLayout";
+import OuterLayout from "@/layouts/OuterLayout";
 
 export const metadata: Metadata = {
   title: "TManage",

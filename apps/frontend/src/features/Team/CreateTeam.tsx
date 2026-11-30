@@ -1,28 +1,11 @@
 "use client";
 import { FormInputs } from "@/components/FormFields/FormInputs";
-import { MarkdownEditor } from "@/components/MarkDownEditor/MarkDownEditor";
 import { Button } from "@/components/ui/button";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { COOKIE_AUTH_TOKEN_KEY } from "@/lib/constants";
+import { Form } from "@/components/ui/form";
 import { useCreateTaskMutation } from "@/redux/queries/task.query";
-import Cookies from "js-cookie";
 import React from "react";
 import { useForm } from "react-hook-form";
+import type { Control, FieldValues } from "react-hook-form";
 import { toast } from "react-toastify";
 
 interface TeamFormData {
@@ -111,7 +94,6 @@ export const CreateTeam: React.FC = () => {
   });
 
   const { control, handleSubmit } = form;
-  const token = Cookies.get(COOKIE_AUTH_TOKEN_KEY);
   const [createTask] = useCreateTaskMutation();
 
   const onSubmit = async (data: TeamFormData) => {
@@ -145,7 +127,7 @@ export const CreateTeam: React.FC = () => {
         <h1 className="text-xl font-semibold w-full py-4">Create Team</h1>
       <Form {...form}>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
-          <FormInputs fields={fields} control={control} />
+          <FormInputs fields={fields} control={control as unknown as Control<FieldValues>} />
 
           <Button type="submit" className="w-full">
             Create Team

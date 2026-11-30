@@ -127,7 +127,7 @@ const TaskDetailDrawer: React.FC<TaskDetailDrawerProps> = ({ isOpen, onClose, ta
                       <span className="text-xs text-gray-500">17th Feb 2024</span>
                     </div>
                     <p className="text-sm mt-1">
-                      Hi 👋 I'll do that task now, you can start working on another task!
+                      Hi 👋 I&apos;ll do that task now, you can start working on another task!
                     </p>
                   </div>
                 </div>

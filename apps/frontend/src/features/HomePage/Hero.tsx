@@ -12,7 +12,7 @@ const Hero = () => {
         </Typography>
         {/* Hero Subtitle */}
         <Typography variant="h5" className="mb-8" sx={{ color: '#6D6D6D' }}>
-          Streamline your team's tasks and manage projects effortlessly.
+          Streamline your team&apos;s tasks and manage projects effortlessly.
         </Typography>
         {/* CTA Button */}
         <Button 

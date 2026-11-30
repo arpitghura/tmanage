@@ -27,7 +27,7 @@ export const TaskQueries = createApi({
       },
       invalidatesTags: ["TASK"],
     }),
-    updateTask: builder.mutation<any, { taskData: any; taskId: string }>({
+    updateTask: builder.mutation<{ statusCode: string; message: string }, { taskData: Record<string, unknown>; taskId: string }>({
       query: ({ taskData, taskId }) => {
         return {
           url: `/${taskId}`,

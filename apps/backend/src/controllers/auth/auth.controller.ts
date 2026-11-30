@@ -1,4 +1,4 @@
-import express, { Router } from 'express';
+import express, { RequestHandler, Router } from 'express';
 import Controller from '../../interfaces/controller.interface';
 import { BaseController } from '../BaseController';
 
@@ -18,7 +18,7 @@ export class AuthController extends BaseController implements Controller {
   public path: string = '/auth';
   public router: Router = express.Router();
   public auth = new Auth();
-  public authMiddleware = this.auth.authMiddleware;
+  public authMiddleware: RequestHandler = this.auth.authMiddleware;
   private authService = new AuthService();
   constructor() {
     super();

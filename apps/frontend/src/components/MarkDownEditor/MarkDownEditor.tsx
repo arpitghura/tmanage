@@ -124,7 +124,7 @@
 
 "use client";
 import React, { useEffect, useMemo, useCallback } from "react";
-import YooptaEditor, { createYooptaEditor } from "@yoopta/editor";
+import YooptaEditor, { createYooptaEditor, type YooptaEditorProps } from "@yoopta/editor";
 import Paragraph from "@yoopta/paragraph";
 import { HeadingOne, HeadingTwo, HeadingThree } from "@yoopta/headings";
 import Image from "@yoopta/image";
@@ -134,7 +134,6 @@ import Code from "@yoopta/code";
 import Table from "@yoopta/table";
 import Divider from "@yoopta/divider";
 import { NumberedList, BulletedList, TodoList } from "@yoopta/lists";
-import Accordion from "@yoopta/accordion";
 
 import LinkTool, { DefaultLinkToolRender } from "@yoopta/link-tool";
 import ActionMenu, { DefaultActionMenuRender } from "@yoopta/action-menu-list";
@@ -180,7 +179,7 @@ const plugins = [
   NumberedList,
   BulletedList,
   TodoList,
-];
+] as unknown as YooptaEditorProps["plugins"];
 
 interface MarkdownEditorProps {
   value: string;
@@ -196,7 +195,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
   useEffect(() => {
     if (value) {
       try {
-        const parsedValue = JSON.parse(value);
+        JSON.parse(value);
         // editor.setContent(parsedValue);
       } catch (error) {
         console.error("Failed to parse editor value:", error);
@@ -211,9 +210,9 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
   }, [editor, onChange]);
 
   useEffect(() => {
-    const unsubscribe = editor.on('change', handleEditorChange);
+    editor.on('change', handleEditorChange);
     return () => {
-      //unsubscribe();
+      editor.off('change', handleEditorChange);
     };
   }, [editor, handleEditorChange]);
 

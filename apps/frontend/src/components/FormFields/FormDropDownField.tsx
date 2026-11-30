@@ -1,7 +1,7 @@
 import React from "react";
+import type { Control, FieldValues, RegisterOptions } from "react-hook-form";
 import { FormField, FormItem, FormLabel, FormMessage } from "../ui/form";
 import { FormControl } from "@mui/material";
-import { Input } from "../ui/input";
 import {
   Select,
   SelectContent,
@@ -21,10 +21,8 @@ export interface FormDropDownFieldTypes {
   label: string;
   placeholder: string;
   type: string;
-  error?: any;
-  control?: any;
-  defaultValue?: any;
-  rules?: any;
+  control?: Control<FieldValues>;
+  rules?: RegisterOptions<FieldValues, string>;
   required?: boolean;
   hidden?: boolean;
   options?: DropDownOptionTypes[];
@@ -34,15 +32,10 @@ export const FormDropDownField = ({
   name,
   label,
   placeholder,
-  type,
-  error,
   control,
-  defaultValue,
   rules,
   required,
-  hidden,
   options,
-  ...rest
 }: FormDropDownFieldTypes) => {
   return (
     <FormField
@@ -59,8 +52,8 @@ export const FormDropDownField = ({
               </SelectTrigger>
             </FormControl>
             <SelectContent>
-              {options?.map((option, index) => (
-                <SelectItem key={index} value={option.value} disabled={option?.disabled || false}>
+              {options?.map((option) => (
+                <SelectItem key={option.value} value={option.value} disabled={option.disabled || false}>
                   {option.label}
                 </SelectItem>
               ))}

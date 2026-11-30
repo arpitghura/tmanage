@@ -2,7 +2,6 @@
 'use client';
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Avatar } from "@/components/ui/avatar";
 import { AvatarImage } from "@/components/ui/avatar";
@@ -11,7 +10,7 @@ import { EditIcon, PlusIcon, TrashIcon } from "lucide-react";
 
 const DashboardTable: React.FC = () => {
   const [selectedTasks, setSelectedTasks] = useState<string[]>([]);
-  const [tasks, setTasks] = useState([
+  const [tasks] = useState([
     {
       id: "1",
       title: "Update User Authentication System",
@@ -43,39 +42,6 @@ const DashboardTable: React.FC = () => {
     inProgress: 5,
     overdue: 3,
   };
-  const chartOption = {
-    animation: false,
-    tooltip: {
-      trigger: "item",
-    },
-    series: [
-      {
-        type: "pie",
-        radius: ["70%", "90%"],
-        avoidLabelOverlap: false,
-        label: {
-          show: false,
-        },
-        data: [
-          {
-            value: taskStats.completed,
-            name: "Completed",
-            itemStyle: { color: "#4CAF50" },
-          },
-          {
-            value: taskStats.inProgress,
-            name: "In Progress",
-            itemStyle: { color: "#2196F3" },
-          },
-          {
-            value: taskStats.overdue,
-            name: "Overdue",
-            itemStyle: { color: "#F44336" },
-          },
-        ],
-      },
-    ],
-  };
   return (
     <div className="min-h-screen bg-white text-gray-900">
       {/* Main Content */}
@@ -87,7 +53,7 @@ const DashboardTable: React.FC = () => {
             <h2 className="text-2xl font-semibold mb-1">
               Welcome back, Arpit!
             </h2>
-            <p className="text-gray-500">Here's your task overview for today</p>
+            <p className="text-gray-500">Here&apos;s your task overview for today</p>
           </div>
           {/* Stats Overview */}
           <div className="grid grid-cols-4 gap-4 mb-6">

@@ -1,6 +1,5 @@
 // src/components/Footer.js
 import React from 'react';
-import { FiTwitter, FiLinkedin, FiYoutube } from 'react-icons/fi';
 
 const Footer = () => {
   return (

@@ -1,4 +1,4 @@
-import { prisma } from '../../core/prismaClient';
+import prisma from '@tmanage/prisma';
 import { ORG_HEAD, Roles } from '../../interfaces/auth/roles.interface';
 
 export const OrganizationModel = {
@@ -91,6 +91,24 @@ export const OrganizationModel = {
   getOrganization: async (id: string) => {
     return prisma.organization.findUnique({
       where: { id },
+    });
+  },
+
+  getUserOrganizations: async (userId: string) => {
+    return prisma.organizationMember.findMany({
+      where: { userId },
+      orderBy: { joinedAt: 'asc' },
+      select: {
+        role: true,
+        joinedAt: true,
+        organization: {
+          select: {
+            id: true,
+            name: true,
+            description: true,
+          },
+        },
+      },
     });
   },
 

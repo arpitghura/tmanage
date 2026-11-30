@@ -20,6 +20,25 @@ export class OrganizationService {
     return 'Admin Added Successfully';
   }
 
+  async getWorkspaces(userId: string) {
+    const memberships = await OrganizationModel.getUserOrganizations(userId);
+    return [
+      {
+        id: `personal:${userId}`,
+        type: 'personal' as const,
+        name: 'Personal',
+        role: 'OWNER',
+      },
+      ...memberships.map(({ organization, role }) => ({
+        id: organization.id,
+        type: 'organization' as const,
+        name: organization.name,
+        description: organization.description,
+        role,
+      })),
+    ];
+  }
+
   async addMember(organizationId: string, userEmail: string) {
     // Get the user id from the email
     const userId = await OrganizationModel.getUserIdByEmail(userEmail);

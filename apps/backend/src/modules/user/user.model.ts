@@ -1,4 +1,5 @@
-import { prisma } from '../../core/prismaClient';
+// import { prisma } from '../../core/prismaClient';
+import prisma from '@tmanage/prisma';
 import { hashPassword } from '../../utils/hashing';
 
 export const UserModel = {

@@ -1,4 +1,4 @@
-import { prisma } from '../../core/prismaClient';
+import prisma from '@tmanage/prisma';
 
 export class AuthModel {
   static async createUser(first_name: string, last_name: string, email: string, password: string) {

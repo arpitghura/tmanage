@@ -11,7 +11,7 @@ import { AcceptInvitationModel, AddMemberModel, CreateOrgModel, InviteMemberMode
 import validationMiddleware from '../../middlewares/validation.middleware';
 import { AcceptInvitationDto, CreateOrgDto, InviteMemberDto, RemoveMemberDto, UpdateRoleDto } from '../../modules/org/organization.dto';
 import { OrganizationService } from '../../modules/org/organization.service';
-import { ApiError } from '../../core/ApiError';
+import { ApiError, AuthFailureError } from '../../core/ApiError';
 
 export class OrganisationController extends BaseController implements Controller {
   public path: string = '/organization';
@@ -27,6 +27,7 @@ export class OrganisationController extends BaseController implements Controller
   }
 
   private _initialiseRoutes() {
+    this.router.get(`${this.path}/workspaces`, this.auth.authMiddleware, this._listWorkspaces);
     this.router.post(`${this.path}/create`, this.authMiddleware, validationMiddleware(CreateOrgDto), this._createOrganisation);
     // this.router.post(`${this.path}/member/add`, this.authMiddleware, validationMiddleware(AddMemberDto), authoriseRoles([ORG_HEAD]), this._addMember);
     this.router.post(`${this.path}/member/remove`, this.authMiddleware, validationMiddleware(RemoveMemberDto), authoriseRoles([ORG_HEAD]), this._removeMember);
@@ -34,6 +35,17 @@ export class OrganisationController extends BaseController implements Controller
     this.router.post(`${this.path}/member/invite`, this.authMiddleware, validationMiddleware(InviteMemberDto), authoriseRoles([ORG_HEAD]), this._inviteMember);
     this.router.post(`${this.path}/member/accept-invitation`, validationMiddleware(AcceptInvitationDto), this._acceptInvitation);
   }
+
+  private _listWorkspaces = this.catchAsyn(async (req: Request, res: Response) => {
+    try {
+      const userId = req.body?.userId as string;
+      if (!userId) throw new AuthFailureError();
+      const workspaces = await this.OrgService.getWorkspaces(userId);
+      return new SuccessResponse('Workspaces fetched successfully', workspaces).send(res);
+    } catch (error: any) {
+      return ApiError.handle(error, res);
+    }
+  });
 
   private _createOrganisation = this.catchAsyn(async (req: Request, res: Response, _next: NextFunction) => {
     req.body = sanitizeBody(CreateOrgModel, req.body);

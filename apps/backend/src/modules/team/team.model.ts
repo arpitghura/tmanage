@@ -1,4 +1,4 @@
-import { prisma } from '../../core/prismaClient';
+import prisma from '@tmanage/prisma';
 import { MEMBER, Roles, TEAM_LEAD } from '../../interfaces/auth/roles.interface';
 
 export const TeamModel = {

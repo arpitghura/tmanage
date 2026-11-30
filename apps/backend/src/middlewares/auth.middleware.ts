@@ -52,6 +52,7 @@ export class Auth {
 
         let reqIp = req.headers['x-forwarded-for'] || req.socket.remoteAddress || req.ip || '';
 
+        req.body = req.body || {};
         req.body.userId = userId;
         req.body.tokenRole = userDetails?.role;
 
@@ -120,6 +121,7 @@ export class Auth {
 
         let reqIp = req.headers['x-forwarded-for'] || req.socket.remoteAddress || req.ip || '';
 
+        req.body = req.body || {};
         req.body.userId = userId;
         req.body.tokenRole = userDetails?.role;
 

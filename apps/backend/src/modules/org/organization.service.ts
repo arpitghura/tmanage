@@ -29,13 +29,18 @@ export class OrganizationService {
         name: 'Personal',
         role: 'OWNER',
       },
-      ...memberships.map(({ organization, role }) => ({
-        id: organization.id,
-        type: 'organization' as const,
-        name: organization.name,
-        description: organization.description,
-        role,
-      })),
+      ...memberships.map(
+        (membership: {
+          organization: { id: string; name: string; description: string | null };
+          role: string;
+        }) => ({
+          id: membership.organization.id,
+          type: 'organization' as const,
+          name: membership.organization.name,
+          description: membership.organization.description,
+          role: membership.role,
+        }),
+      ),
     ];
   }
 

@@ -8,6 +8,31 @@
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": [".next/**", "!.next/cache/**", "build/**"]
     },
+    "backend#build": {
+      "env": [
+        "PORT",
+        "DB_ENVIRONMENT",
+        "DB_HOST",
+        "DB_PORT",
+        "DB_USER",
+        "DB_PASSWORD",
+        "DB_NAME",
+        "DATABASE_URL",
+        "JWT_SECRET_KEY",
+        "JWT_EXPRIES_IN",
+        "JWT_COOKIE_EXPIRES_IN",
+        "BYPASS_TOKEN",
+        "API_PATH",
+        "PROJECT_URL",
+        "FROM_ADDRESS",
+        "SMTP_HOST",
+        "SMTP_PORT",
+        "SMTP_USER",
+        "SMTP_PASSWORD",
+        "SMTP_CC",
+        "SMTP_BCC"
+      ]
+    },
     "lint": {
       "dependsOn": ["^lint"]
     },

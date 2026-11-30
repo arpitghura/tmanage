@@ -4,11 +4,13 @@
     "backend": {
       "root": "apps/backend",
       "framework": "express",
-      "entrypoint": "src/server.ts"
+      "entrypoint": "src/server.ts",
+      "installCommand": "pnpm install --frozen-lockfile"
     },
     "frontend": {
       "root": "apps/frontend",
-      "framework": "nextjs"
+      "framework": "nextjs",
+      "installCommand": "pnpm install --frozen-lockfile"
     }
   },
   "rewrites": [

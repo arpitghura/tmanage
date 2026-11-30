@@ -35,6 +35,7 @@ model User {
   // Relations
   teams                  TeamMember[]
   tasks                  Task[]                   @relation("UserTasks")
+  personalTasks          Task[]                   @relation("PersonalTasks")
   createdTasks           Task[]                   @relation("CreatedTasks")
   sessions               Session[]
   loginLogs              LoginLog[]
@@ -114,6 +115,7 @@ model Task {
   title       String
   description String?
   status      String   @default("PENDING")
+  dueDate     DateTime?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
@@ -124,11 +126,19 @@ model Task {
   teamId       String?
   createdBy    User           @relation("CreatedTasks", fields: [createdById], references: [id])
   createdById  String
+  personalOwner   User?         @relation("PersonalTasks", fields: [personalOwnerId], references: [id], onDelete: Restrict)
+  personalOwnerId String?
+  organization    Organization? @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  organizationId  String?
   labels       TaskLabel[]
   comments     Comment[]
   TaskApproval TaskApproval[]
 
   @@index([status])
+  @@index([dueDate])
+  @@index([personalOwnerId])
+  @@index([organizationId])
+  @@index([organizationId, teamId])
 }
 
 model Comment {
@@ -196,6 +206,7 @@ model Organization {
   // Relations
   members                OrganizationMember[]
   teams                  Team[]
+  tasks                  Task[]
   TeamMember             TeamMember[]
   createdBy              User                     @relation("CreatedOrganizations", fields: [createdById], references: [id])
   createdById            String

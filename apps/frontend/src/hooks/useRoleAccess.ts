@@ -1,23 +1,23 @@
 
 import { useRouter } from "next/navigation";
-import { roleBasedRoutes } from "@/utils/roleBasedRoutes"
+import { canAccessRoute } from "@/utils/roleBasedRoutes";
 import { useAppSelector } from "@/lib/hooks";
 
 const useRoleAccess = () => {
   const router = useRouter();
-  const role = useAppSelector((state) => state.user.role) as keyof typeof roleBasedRoutes;
-  const token = useAppSelector((state) => state.session.token);
+  const role = useAppSelector((state) => state.user.role);
+  const { token, isLoggedIn } = useAppSelector((state) => state.session);
 
   const checkAccess = (path: string) => {
-    if (!token) {
-      router.push("/login");
+    if (!token || !isLoggedIn) {
+      router.replace("/signin");
       return false;
     }
 
-    if (role && roleBasedRoutes?.[role]?.includes(path)) {
+    if (canAccessRoute(role, path)) {
       return true;
     } else {
-      router.push("/unauthorized");
+      router.replace("/");
       return false;
     }
   };

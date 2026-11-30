@@ -24,6 +24,7 @@ import userReducer from "../redux/slices/userSlice";
 import { LoginQueries } from "../redux/queries/login.query";
 import { TaskQueries } from "../redux/queries/task.query";
 import { UserQueries } from "../redux/queries/user.query";
+import { WorkspaceQueries } from "../redux/queries/workspace.query";
 import autoMergeLevel1 from "redux-persist/es/stateReconciler/autoMergeLevel1";
 
 const persistConfig = {
@@ -40,6 +41,7 @@ const rootReducer = combineReducers({
   [LoginQueries.reducerPath]: LoginQueries.reducer,
   [TaskQueries.reducerPath]: TaskQueries.reducer,
   [UserQueries.reducerPath]: UserQueries.reducer,
+  [WorkspaceQueries.reducerPath]: WorkspaceQueries.reducer,
 });
 
 const persistedReducer = persistReducer<ReturnType<typeof rootReducer>>(
@@ -58,7 +60,8 @@ export const makeStore = () =>
       }).concat(
         LoginQueries.middleware,
         TaskQueries.middleware,
-        UserQueries.middleware
+        UserQueries.middleware,
+        WorkspaceQueries.middleware
       ),
     devTools: process.env.NODE_ENV !== "production",
   });

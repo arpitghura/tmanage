@@ -7,6 +7,8 @@ export interface UserData {
   last_name?: string;
   role?: string;
   userId?: string;
+  selectedWorkspaceId?: string;
+  selectedWorkspaceType?: "personal" | "organization";
 }
 
 const initialState: UserData = {
@@ -15,6 +17,8 @@ const initialState: UserData = {
     last_name: "",
     role: "user",
     userId: "", 
+    selectedWorkspaceId: "",
+    selectedWorkspaceType: "personal",
 }   
 
 export const userSlice = createSlice({
@@ -28,15 +32,21 @@ export const userSlice = createSlice({
             state.role = action.payload.role;
             state.userId = action.payload.userId;
         },
+        selectWorkspace: (state, action: PayloadAction<{ id: string; type: "personal" | "organization" }>) => {
+            state.selectedWorkspaceId = action.payload.id;
+            state.selectedWorkspaceType = action.payload.type;
+        },
         resetUserDetails: (state) => {
             state.email = "";
             state.first_name = "";
             state.last_name = "";
             state.role = "";
             state.userId = "";
+            state.selectedWorkspaceId = "";
+            state.selectedWorkspaceType = "personal";
         }
     }
 })
 
-export const {updateUserDetails, resetUserDetails} = userSlice.actions;
+export const {updateUserDetails, selectWorkspace, resetUserDetails} = userSlice.actions;
 export default userSlice.reducer;

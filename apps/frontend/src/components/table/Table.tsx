@@ -66,7 +66,7 @@ const TaskManagement: React.FC<TaskManagementProps> = ({ allTasks }) => {
 
   const handleNavigateToTask = (taskId: string) => {
     toast.success("Navigating to task");
-    router.push(`/task/${taskId}`);
+    router.push(`/tasks/${taskId}`);
   };
 
   const handleCheckboxClick = (checked: CheckedState, value: string) => {

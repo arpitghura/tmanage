@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import {
   Search,
   Plus,
@@ -31,10 +31,9 @@ import { COOKIE_AUTH_TOKEN_KEY, USER_ID } from "@/lib/constants";
 import cookies from "js-cookie";
 import { resetLoginDetails, updateLoginDetails } from "@/redux/slices/sessionSlice";
 import { useLogoutUserByTokenMutation } from "@/redux/queries/login.query";
-import { TaskDialog } from "../CreateTask/CreateTaskDialog";
-import { TaskFormData } from "../CreateTask/types";
 import { useGetUserDataQuery } from "@/redux/queries/user.query";
 import { resetUserDetails, updateUserDetails } from "@/redux/slices/userSlice";
+import WorkspaceSwitcher from "./WorkspaceSwitcher";
 
 // export const getServerSideProps: GetServerSideProps = async (context) => {
 //   const store = makeStore();
@@ -57,15 +56,13 @@ const TopBar = () => {
   const [logoutUser] = useLogoutUserByTokenMutation();
   const storedUserData = useAppSelector((state) => state.user);
 
-  if (!storedUserData.userId) {
-    router.push("/");
-  }
-
   const {
     data: userData,
     error,
     isLoading,
-  } = useGetUserDataQuery(storedUserData.userId as string);
+  } = useGetUserDataQuery(storedUserData.userId as string, {
+    skip: !storedUserData.userId,
+  });
 
   useEffect(() => {
     if (userData && userData.statusCode === "0") {
@@ -102,26 +99,14 @@ const TopBar = () => {
     }
   };
 
-  const handleOpenTaskModal = () => {
-    router.push("/task/create");
+  const handleCreateTaskClick = () => {
+    router.push("/tasks/create");
   };
-
-  const [dialogOpen, setDialogOpen] = useState(false);
-
-  const handleSubmit = (data: TaskFormData) => {
-    console.log("Form submitted:", data);
-    setDialogOpen(false);
-  };
-
-  const mockUsers = [
-    { id: "1", name: "John Doe" },
-    { id: "2", name: "Jane Smith" },
-    { id: "3", name: "Bob Johnson" },
-  ];
   return (
     <>
       <div className="h-16 border-b border-gray-200 bg-white flex items-center justify-between px-4">
         <div className="flex items-center space-x-4">
+          <WorkspaceSwitcher />
           <div className="relative">
             <Search
               className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
@@ -138,7 +123,7 @@ const TopBar = () => {
           <Button
             variant="default"
             className="flex items-center space-x-2"
-            onClick={() => setDialogOpen(true)}
+            onClick={handleCreateTaskClick}
           >
             <Plus size={20} />
             <span>New Task</span>
@@ -198,12 +183,6 @@ const TopBar = () => {
           </DropdownMenu>
         </div>
       </div>
-      <TaskDialog
-        open={dialogOpen}
-        onOpenChange={setDialogOpen}
-        onSubmit={handleSubmit}
-        users={mockUsers}
-      />
     </>
   );
 };

@@ -68,13 +68,12 @@
 
 // components/Sidebar.jsx
 import React, { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Layout,
   MessageSquare,
   FileText,
-  Receipt,
-  Settings,
-  HelpCircle,
   ChevronLeft,
   ChevronRight,
   Notebook,
@@ -82,28 +81,19 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useAppSelector } from "@/lib/hooks";
+import { canAccessRoute } from "@/utils/roleBasedRoutes";
 
 const Sidebar = () => {
   const [isCollapsed, setIsCollapsed] = useState(true);
-  const [activeItem, setActiveItem] = useState("Dashboard");
+  const pathname = usePathname();
+  const role = useAppSelector((state) => state.user.role);
 
   const menuItems = [
-    { icon: Layout, label: "Dashboard" },
-    { icon: Layout, label: "Projects" },
-    { icon: Layout, label: "Meal Planner" },
-    { icon: MessageSquare, label: "Chats" },
-    { icon: FileText, label: "Documents" },
-    { icon: Receipt, label: "Receipts" },
+    { icon: Layout, label: "Dashboard", href: "/dashboard" },
+    { icon: FileText, label: "Tasks", href: "/tasks" },
+    { icon: MessageSquare, label: "Team", href: "/team" },
   ];
-
-  const projects = [
-    { label: "Event Planning", color: "bg-pink-200" },
-    { label: "Breakfast Plan", color: "bg-cyan-200" },
-  ];
-
-  const handleItemClick = (label: string) => {
-    setActiveItem(label);
-  };
 
   return (
     <div
@@ -127,54 +117,37 @@ const Sidebar = () => {
             isCollapsed && "flex flex-col items-center gap-2"
           )}
         >
-          {menuItems.map((item, index) => (
-            <div
-              key={index}
-              onClick={() => handleItemClick(item.label)}
-              className={cn(
-                "flex items-center space-x-3 p-2 rounded-lg cursor-pointer transition-colors",
-                activeItem === item.label
-                  ? "bg-blue-600 text-white"
-                  : "text-gray-700 hover:bg-gray-100",
-                isCollapsed && "justify-center w-10 h-10 p-0"
-              )}
-              title={isCollapsed ? item.label : undefined}
-            >
-              <item.icon size={isCollapsed ? 18 : 20} />
-              {!isCollapsed && <span>{item.label}</span>}
-            </div>
-          ))}
+          {menuItems
+            .filter((item) => canAccessRoute(role, item.href))
+            .map((item) => {
+              const isActive =
+                pathname === item.href || pathname.startsWith(`${item.href}/`);
 
-          {!isCollapsed && (
-            <div className="mt-6">
-              <h2 className="text-sm font-semibold mb-2">Projects</h2>
-              {projects.map((project, index) => (
-                <div
-                  key={index}
-                  onClick={() => handleItemClick(project.label)}
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "flex items-center space-x-3 p-2 rounded-lg mb-1 cursor-pointer hover:bg-gray-100",
-                    activeItem === project.label && "bg-blue-600 text-white"
+                    "flex items-center space-x-3 p-2 rounded-lg cursor-pointer transition-colors",
+                    isActive
+                      ? "bg-blue-600 text-white"
+                      : "text-gray-700 hover:bg-gray-100",
+                    isCollapsed && "justify-center w-10 h-10 p-0"
                   )}
+                  title={isCollapsed ? item.label : undefined}
                 >
-                  <div
-                    className={cn(
-                      "w-3 h-3 rounded",
-                      project.color,
-                      activeItem === project.label && "opacity-75"
-                    )}
-                  />
-                  <span>{project.label}</span>
-                </div>
-              ))}
-            </div>
-          )}
+                  <item.icon size={isCollapsed ? 18 : 20} />
+                  {!isCollapsed && <span>{item.label}</span>}
+                </Link>
+              );
+            })}
         </nav>
       </ScrollArea>
 
       <div
         className={cn(
-          "border-t border-gray-200 flex flex-col ",
+          "border-t border-gray-200 flex flex-col",
           isCollapsed ? "p-0" : "p-4"
         )}
       >
@@ -186,27 +159,6 @@ const Sidebar = () => {
         >
           {isCollapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
         </Button>
-        {["Settings", "Support"].map((item, index) => (
-          <div
-            key={index}
-            onClick={() => handleItemClick(item)}
-            className={cn(
-              "flex items-center space-x-3 p-2 rounded-lg my-1 cursor-pointer",
-              activeItem === item
-                ? "bg-blue-600 text-white"
-                : "text-gray-700 hover:bg-gray-100",
-              isCollapsed && "justify-center w-10 h-10 p-0 mx-auto"
-            )}
-            title={isCollapsed ? item : undefined}
-          >
-            {index === 0 ? (
-              <Settings size={isCollapsed ? 18 : 20} />
-            ) : (
-              <HelpCircle size={isCollapsed ? 18 : 20} />
-            )}
-            {!isCollapsed && <span>{item}</span>}
-          </div>
-        ))}
       </div>
     </div>
   );

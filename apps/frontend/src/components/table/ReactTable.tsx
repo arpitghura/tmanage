@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useMemo, useState } from "react";
 import {
   useReactTable,
@@ -16,7 +18,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { AllTaskByUserType } from "@/features/Dashboard/Dashboard";
+import type { AllTaskByUserType } from "@/features/Dashboard/Dashboard";
 import { useGetAllUserTasksQuery } from "@/redux/queries/user.query";
 import cookies from "js-cookie";
 import { USER_ID } from "@/lib/constants";

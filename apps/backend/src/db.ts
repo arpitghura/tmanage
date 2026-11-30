@@ -1,17 +1,14 @@
 import pg from 'pg';
-import dotenv from 'dotenv';
-import { DB_CONFIGS, DB_ENVIRONMENT } from './database/database.config';
-dotenv.config();
+import { env } from './env';
 
 const connectionData = {
-  user: process.env.DB_USER,
-  host: process.env.DB_HOST,
-  database: process.env.DB_NAME,
-  password: process.env.DB_PASSWORD,
-  port: process.env.DB_PORT,
+  user: env.databaseUser,
+  host: env.databaseHost,
+  database: env.databaseName,
+  password: env.databasePassword,
+  port: env.databasePort,
 };
 
-//@ts-ignore
 export const postgresConfig = new pg.Pool(connectionData);
 
 export async function connectToDB() {

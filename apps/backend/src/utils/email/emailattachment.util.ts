@@ -1,6 +1,6 @@
 import nodemailer from 'nodemailer';
 import { SMTP_DETAILS } from '../../config';
-import { DB_ENVIRONMENT } from '../../database/database.config';
+import { FROM_ADDRESS, SMTP_HOST, SMTP_PASSWORD, SMTP_PORT, SMTP_USER, env } from '../../env';
 
 interface EmailAttachmentData {
   email: string | string[];
@@ -22,25 +22,25 @@ export class EmailAttachmentService {
     return new Promise(async (resolve, reject) => {
       let transporter = nodemailer.createTransport({
         // @ts-ignore
-        host: SMTP_DETAILS[DB_ENVIRONMENT].SMTP_HOST,
-        port: SMTP_DETAILS[DB_ENVIRONMENT].SMTP_PORT,
+        host: SMTP_HOST,
+        port: SMTP_PORT,
         pool: true,
         tls: {
           rejectUnauthorized: false,
         },
         // auth: {
-        //   user: SMTP_DETAILS[DB_ENVIRONMENT].SMTP_USER,
-        //   pass: SMTP_DETAILS[DB_ENVIRONMENT].SMTP_PASSWORD,
+        //   user: SMTP_USER,
+        //   pass: SMTP_PASSWORD,
         // },
         logger: false,
       });
 
       transporter.sendMail(
         {
-          from: SMTP_DETAILS[DB_ENVIRONMENT].FROM_ADDRESS,
+          from: FROM_ADDRESS,
           to: data.email,
-          cc: SMTP_DETAILS[DB_ENVIRONMENT].CC,
-          bcc: SMTP_DETAILS[DB_ENVIRONMENT].BCC,
+          cc: SMTP_DETAILS[env.databaseEnvironment].CC,
+          bcc: SMTP_DETAILS[env.databaseEnvironment].BCC,
           subject: data.subject,
           text: data.text,
           html: data.html,
@@ -72,25 +72,25 @@ export class EmailAttachmentService1 {
     return new Promise(async (resolve, reject) => {
       let transporter = nodemailer.createTransport({
         // @ts-ignore
-        host: SMTP_DETAILS[DB_ENVIRONMENT].SMTP_HOST,
-        port: SMTP_DETAILS[DB_ENVIRONMENT].SMTP_PORT,
+        host: SMTP_HOST,
+        port: SMTP_PORT,
         pool: true,
         tls: {
           rejectUnauthorized: false,
         },
         // auth: {
-        //   user: SMTP_DETAILS[DB_ENVIRONMENT].SMTP_USER,
-        //   pass: SMTP_DETAILS[DB_ENVIRONMENT].SMTP_PASSWORD,
+        //   user: SMTP_USER,
+        //   pass: SMTP_PASSWORD,
         // },
         logger: false,
       });
 
       transporter.sendMail(
         {
-          from: SMTP_DETAILS[DB_ENVIRONMENT].FROM_ADDRESS,
+          from: FROM_ADDRESS,
           to: data.email,
-          cc: SMTP_DETAILS[DB_ENVIRONMENT].CC,
-          bcc: SMTP_DETAILS[DB_ENVIRONMENT].BCC,
+          cc: SMTP_DETAILS[env.databaseEnvironment].CC,
+          bcc: SMTP_DETAILS[env.databaseEnvironment].BCC,
           subject: data.subject,
           text: data.text,
           html: data.html,
@@ -117,25 +117,25 @@ export class EmailOneAttachmentService {
     return new Promise(async (resolve, reject) => {
       let transporter = nodemailer.createTransport({
         // @ts-ignore
-        host: SMTP_DETAILS[DB_ENVIRONMENT].SMTP_HOST,
-        port: SMTP_DETAILS[DB_ENVIRONMENT].SMTP_PORT,
+        host: SMTP_HOST,
+        port: SMTP_PORT,
         pool: true,
         tls: {
           rejectUnauthorized: false,
         },
         // auth: {
-        //   user: SMTP_DETAILS[DB_ENVIRONMENT].SMTP_USER,
-        //   pass: SMTP_DETAILS[DB_ENVIRONMENT].SMTP_PASSWORD,
+        //   user: SMTP_USER,
+        //   pass: SMTP_PASSWORD,
         // },
         logger: false,
       });
 
       transporter.sendMail(
         {
-          from: SMTP_DETAILS[DB_ENVIRONMENT].FROM_ADDRESS,
+          from: FROM_ADDRESS,
           to: data.email,
-          cc: SMTP_DETAILS[DB_ENVIRONMENT].CC,
-          bcc: SMTP_DETAILS[DB_ENVIRONMENT].BCC,
+          cc: SMTP_DETAILS[env.databaseEnvironment].CC,
+          bcc: SMTP_DETAILS[env.databaseEnvironment].BCC,
           subject: data.subject,
           text: data.text,
           html: data.html,

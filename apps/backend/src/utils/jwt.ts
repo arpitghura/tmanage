@@ -1,15 +1,14 @@
 import jwt from "jsonwebtoken";
-
-const JWT_SECRET = process.env.JWT_SECRET_KEY || "";
+import { env } from '../env';
 
 export function verifyJWT(token: string) {
   try {
-    return jwt.verify(token, JWT_SECRET);
+    return jwt.verify(token, env.jwtSecret);
   } catch (error) {
     return null;
   }
 }
 
 export function signJWT(payload: any, options?: jwt.SignOptions) {
-  return jwt.sign(payload, JWT_SECRET, options);
+  return jwt.sign(payload, env.jwtSecret, options);
 }

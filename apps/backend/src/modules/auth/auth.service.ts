@@ -1,4 +1,5 @@
 import { BasicError, ConflictError } from '../../core/ApiError';
+import { env } from '../../env';
 import { hashPassword, verifyPassword } from '../../utils/hashing';
 import { signJWT, verifyJWT } from '../../utils/jwt';
 import { OrganizationModel } from '../org/organization.model';
@@ -32,12 +33,12 @@ export class AuthService {
       throw new BasicError('Incorrect Password');
     }
 
-    const expiresAt = new Date(Date.now() + 1000 * 60 * 60 * 24); // 24-hour token expiry
+    const expiresAt = new Date(Date.now() + env.jwtExpiresInSeconds * 1000);
 
     const token = signJWT(
       { userId: isUserAlreadyExist.id, email: isUserAlreadyExist.email, validUpto: expiresAt },
       {
-        expiresIn: '24h', // Token expiry period
+        expiresIn: env.jwtExpiresInSeconds,
       },
     );
 

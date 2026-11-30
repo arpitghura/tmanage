@@ -5,31 +5,26 @@ import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import path from 'path';
 import moment from 'moment';
+import { env } from './env';
 
-import { ENABLE_ENCRYPTION, ENCRYPTION_SECRET_KEY, NON_ENCRYPTION_ENDPOINTS, 
-  PATH, SERVER_IPS, StatusCode } from './config';
+import { ENABLE_ENCRYPTION, ENCRYPTION_SECRET_KEY, NON_ENCRYPTION_ENDPOINTS, StatusCode } from './config';
 
-import { ApiError, BadRequestError, CorsError, InternalError, NotFoundError } from './core/ApiError';
+import { ApiError, BadRequestError, InternalError, NotFoundError } from './core/ApiError';
 import { EncryptionAndDecryption } from './core/Encryption&Decryption';
 import { SuccessResponse } from './core/ApiResponse';
 
 import Controller from './interfaces/controller.interface';
 import { errorTemplate } from './utils/email/templates/error.template';
 import { connectToDB } from './db';
-import dotenv from 'dotenv';
 
 class App {
   public app: express.Application;
   public port: any;
 
-  private CORS_ALLOWED_ENDPOINTS = [...SERVER_IPS.DEV, ...SERVER_IPS.SIT, ...SERVER_IPS.PROD];
-
   constructor(controllers: Controller[], port: any) {
     // Initializing Express Application
     this.app = express();
     this.port = port;
-
-    dotenv.config();
 
     this.initializeMiddlewares();
     this.initializeControllers(controllers);
@@ -52,12 +47,6 @@ class App {
 
       next();
     });
-
-    const corsOptions: any = {
-      origin: (origin: any, callback: Function) => {
-        !origin || this.CORS_ALLOWED_ENDPOINTS.indexOf(origin) !== -1 ? callback(null, true) : callback(new CorsError());
-      },
-    };
 
     const limiter = rateLimit({
       windowMs: 30 * 1000, // 30 secs
@@ -84,7 +73,9 @@ class App {
         next();
       }
     });
-    this.app.use(cors(corsOptions));
+    // API requests use the same public origin as the frontend on Vercel.
+    // The explicit allow-origin header above already permits cross-origin use.
+    this.app.use(cors());
     this.app.use(helmet());
     this.app.use(helmet.xssFilter());
     this.app.use(useragent.express());
@@ -98,10 +89,7 @@ class App {
       next();
     });
 
-    // Load environment variables from .env file
-    dotenv.config();
-    
-    this.app.get(PATH, async (req, res, next) => {
+    this.app.get(env.apiBasePath, async (req, res, next) => {
       return new SuccessResponse('success', 'Welcome to TManage').send(res);
     });
 
@@ -133,7 +121,7 @@ class App {
 
   private initializeControllers(controllers: Controller[]) {
     controllers.forEach((controller) => {
-      this.app.use(PATH, controller.router);
+      this.app.use(env.apiBasePath, controller.router);
     });
   }
 
@@ -148,10 +136,10 @@ class App {
       if (err instanceof ApiError) {
         return ApiError.handle(err, res);
       } else {
-        // if (DB_ENVIRONMENT !== 'PROD') {
-        return res.status(500).send(err.message);
-        // }
-        // return ApiError.handle(new InternalError(), res);
+        if (env.databaseEnvironment !== 'PROD') {
+          return res.status(500).send(err.message);
+        }
+        return ApiError.handle(new InternalError(), res);
       }
     });
 
@@ -162,7 +150,7 @@ class App {
         console.log('unhandledRejection', error.stack);
         const emailDetails = {
           projectName: 'TManage Backend Prod',
-          projectURL: process.env.PROJECT_URL,
+          projectURL: env.projectUrl,
           errorCode: error.code,
           errorTime: moment(new Date()).format('DD MMMM, YYYY hh:mm:ss A'),
           errorSummary: error.message,

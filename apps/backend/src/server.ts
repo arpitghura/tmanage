@@ -1,5 +1,5 @@
 import App from './app';
-import { PORT } from './config';
+import { env } from './env';
 import { SecurityController } from './controllers/security/security.controller';
 import { AuthController } from './controllers/auth/auth.controller';
 import { TasksController } from './controllers/tasks/tasks.controller';
@@ -16,14 +16,13 @@ export const app = new App(
     new OrganisationController(),
     new TeamController(),
   ],
-  PORT
+  env.port
 );
 
-const server = app.listen();
-// Handling server shutdown properly
-// process.on('SIGINT', () => {
-//   server.close(() => {
-//     console.log('Server closed');
-//     process.exit(0);
-//   });
-// });
+export default app.app;
+
+// Keep the standalone listener for local development. Vercel imports the
+// default Express application and manages the request listener itself.
+if (require.main === module) {
+  void app.listen();
+}

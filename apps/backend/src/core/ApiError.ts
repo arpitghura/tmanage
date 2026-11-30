@@ -1,5 +1,4 @@
 import { Response } from 'express';
-import { DB_ENVIRONMENT } from '../database/database.config';
 import {
   AuthFailureResponse,
   AccessTokenErrorResponse,

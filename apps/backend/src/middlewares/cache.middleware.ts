@@ -1,7 +1,8 @@
 import express from 'express';
 // @ts-ignore
 import redis from 'redis';
-import { cachingAPIs, PATH, REDIS_KEY_EXPIRY_TIME } from '../config';
+import { cachingAPIs, REDIS_KEY_EXPIRY_TIME } from '../config';
+import { env } from '../env';
 
 import { ApiError, BadRequestError } from '../core/ApiError';
 
@@ -20,7 +21,7 @@ export class CacheMiddleware {
   };
 
   getCache = (req: express.Request, res: express.Response, next: express.NextFunction) => {
-    let key = req.url.replace(PATH, '');
+    let key = req.url.replace(env.apiBasePath, '');
     CacheMiddleware.client.get(key, (error: any, data: any) => {
       if (error) return ApiError.handle(new BadRequestError(error.message), res);
       if (data !== null) res.status(200).send(JSON.parse(data));

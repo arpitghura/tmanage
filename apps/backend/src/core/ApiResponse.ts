@@ -1,13 +1,11 @@
 import { Response, Request } from 'express';
 import { ENABLE_ENCRYPTION, ENCRYPTION_SECRET_KEY, ResponseStatus, StatusCode } from '../config';
-import Database from '../database/database';
 import { EncryptionAndDecryption } from './Encryption&Decryption';
 import { Logger } from './Logger';
 
-abstract class ApiResponse extends Database {
+abstract class ApiResponse {
 
   constructor(protected statusCode: StatusCode, protected status: ResponseStatus, protected message: string) {
-    super();
   }
 
   // @ts-ignore

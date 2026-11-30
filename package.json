@@ -12,7 +12,8 @@
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types",
     "prisma:migrate": "pnpm --filter @tmanage/prisma exec prisma migrate dev",
-    "prisma:generate": "pnpm --filter @tmanage/prisma exec prisma generate"
+    "prisma:generate": "pnpm --filter @tmanage/prisma exec prisma generate",
+    "prisma:reset": "pnpm --filter @tmanage/prisma exec prisma migrate reset"
   },
   "devDependencies": {
     "prettier": "^3.5.3",

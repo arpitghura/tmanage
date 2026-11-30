@@ -1,6 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import cookies from "js-cookie";
-import { COOKIE_AUTH_TOKEN_KEY } from "@/lib/constants";
+import { API_BASE_URL, COOKIE_AUTH_TOKEN_KEY } from "@/lib/constants";
 
 export interface Workspace {
   id: string;
@@ -19,7 +19,7 @@ interface WorkspaceResponse {
 export const WorkspaceQueries = createApi({
   reducerPath: "workspaceApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: "http://localhost:4204/api/v1/organization",
+    baseUrl: `${API_BASE_URL}/organization`,
     prepareHeaders: (headers) => {
       const token = cookies.get(COOKIE_AUTH_TOKEN_KEY);
       if (token) headers.set("Authorization", `Bearer ${token}`);

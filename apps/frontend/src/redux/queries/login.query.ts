@@ -1,12 +1,12 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import cookies from "js-cookie";
-import { COOKIE_AUTH_TOKEN_KEY } from "@/lib/constants";
+import { API_BASE_URL, COOKIE_AUTH_TOKEN_KEY } from "@/lib/constants";
 //type UserTag = "USER";
 
 export const LoginQueries = createApi({
     reducerPath: 'loginApi',
     baseQuery: fetchBaseQuery({
-        baseUrl: 'http://localhost:4204/api/v1' 
+        baseUrl: API_BASE_URL
     }),
     tagTypes: ["USER"],
     endpoints: (builder) => ({

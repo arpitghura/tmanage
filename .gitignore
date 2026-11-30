@@ -21,6 +21,7 @@ coverage
 
 # VS Code
 .vscode
+.codex
 
 # Vercel
 .vercel
@@ -42,6 +43,3 @@ yarn-error.log*
 *.pem
 docs/*
 
-# config
-*.config.ts
-config.ts

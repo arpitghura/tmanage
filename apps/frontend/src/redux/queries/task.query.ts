@@ -1,12 +1,12 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import cookies from "js-cookie";
-import { COOKIE_AUTH_TOKEN_KEY } from "@/lib/constants";
+import { API_BASE_URL, COOKIE_AUTH_TOKEN_KEY } from "@/lib/constants";
 
 
 export const TaskQueries = createApi({
   reducerPath: "taskApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: "http://localhost:4204/api/v1/tasks",
+    baseUrl: `${API_BASE_URL}/tasks`,
     prepareHeaders: (headers) => {
       const token = cookies.get(COOKIE_AUTH_TOKEN_KEY);
       if (token) {

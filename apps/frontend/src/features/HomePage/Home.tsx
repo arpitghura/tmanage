@@ -79,21 +79,21 @@ const HomePage = () => {
           <div className="grid md:grid-cols-3 gap-8">
             <TestimonialCard
               quote="A great tool for me to manage my day to day tasks."
-              name="Sejal"
-              role="Software Engineer"
-              avatar="https://placehold.co/32x32"
+              name="Mani"
+              role="Senior Software Engineer II"
+              avatar="https://ui-avatars.com/api/?name=Mani+Srinivas"
             />
             <TestimonialCard
               quote="A must have tool for startups to streamline the work flow across teams."
               name="Arpit"
               role="Founder"
-              avatar="https://placehold.co/32x32"
+              avatar="https://ui-avatars.com/api/?name=Arpit+Ghura"
             />
             <TestimonialCard
               quote="A great tool to manage my team with a clean ui and rich in features."
               name="Archit"
               role="Manager"
-              avatar="https://placehold.co/32x32"
+              avatar="https://ui-avatars.com/api/?name=Archit+Yadav"
             />
           </div>
         </section>

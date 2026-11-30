@@ -1,7 +1,7 @@
-import { prisma } from '../../core/prismaClient';
+import prisma from '@tmanage/prisma';
 
 export const TasksModel = {
-  isTeamExist: async (teamId: string) => {
+  getTeam: async (teamId: string) => {
     return prisma.team.findUnique({
       where: {
         id: teamId,
@@ -9,18 +9,43 @@ export const TasksModel = {
     });
   },
 
-  create: async (title: string, description: string, userId: string, teamId: string | null) => {
+  isOrganizationMember: async (organizationId: string, userId: string) => {
+    return prisma.organizationMember.findUnique({
+      where: {
+        organizationId_userId: { organizationId, userId },
+      },
+      select: { id: true },
+    });
+  },
+
+  create: async (
+    title: string,
+    description: string,
+    userId: string,
+    teamId: string | null,
+    organizationId: string | null,
+    dueDate?: Date | null,
+  ) => {
     return prisma.task.create({
       data: {
         title,
         description,
         createdById: userId,
-        teamId: teamId,
+        teamId,
+        organizationId,
+        personalOwnerId: organizationId ? null : userId,
+        dueDate,
       },
     });
   },
 
-  update: async (taskId: string, title: string, description: string, status: string, assignedToId: string) => {
+  update: async (
+    taskId: string,
+    title: string,
+    description: string | null,
+    status: string,
+    assignedToId: string | null,
+  ) => {
     return prisma.task.update({
       where: {
         id: taskId,
@@ -43,10 +68,14 @@ export const TasksModel = {
     });
   },
 
-  getTaskDetail: async (taskId: string) => {
-    return prisma.task.findUnique({
+  getAccessibleTask: async (taskId: string, userId: string) => {
+    return prisma.task.findFirst({
       where: {
         id: taskId,
+        OR: [
+          { personalOwnerId: userId },
+          { organization: { members: { some: { userId } } } },
+        ],
       },
     });
   },

@@ -2,6 +2,7 @@ export const CreateTaskModel = {
   title: '',
   description: '',
   status: '',
+  dueDate: '',
   userId: '',
 };
 

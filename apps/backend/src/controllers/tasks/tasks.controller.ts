@@ -32,8 +32,9 @@ export class TasksController extends BaseController implements Controller {
     try {
       req.body = sanitizeBody(CreateTaskModel, req.body);
       const teamId = req.query.teamId as string;
-      const { title, description, userId } = req.body;
-      const result = await this.taskService.createTask(title, description, userId, teamId);
+      const organizationId = req.query.organizationId as string;
+      const { title, description, userId, dueDate } = req.body;
+      const result = await this.taskService.createTask(title, description, userId, teamId, organizationId, dueDate);
       return new SuccessResponse('Task created successfully', result).send(res);
     } catch (error: any) {
       return ApiError.handle(error, res);
@@ -43,7 +44,8 @@ export class TasksController extends BaseController implements Controller {
   private _fetchTaskDetail = this.catchAsyn(async (req: express.Request, res: express.Response, _next: express.NextFunction) => {
     try {
       const taskId = req.params.taskId as string;
-      const result = await this.taskService.fetchTaskDetailById(taskId);
+      const userId = req.body.userId as string;
+      const result = await this.taskService.fetchTaskDetailById(taskId, userId);
 
       return new SuccessResponse('Task fetched successfully', result).send(res);
     } catch (error: any) {
@@ -55,8 +57,15 @@ export class TasksController extends BaseController implements Controller {
     try {
       const taskId = req.params.taskId as string;
       req.body = sanitizeBody(UpdateTaskModel, req.body);
-      const { title, description, status, assignee } = req.body;
-      const result = await this.taskService.updateTaskDetail(taskId, title as string, description as string, status as string, assignee as string);
+      const { userId, title, description, status, assignee } = req.body;
+      const result = await this.taskService.updateTaskDetail(
+        taskId,
+        userId,
+        title as string,
+        description as string,
+        status as string,
+        assignee as string | null,
+      );
       return new SuccessResponse('Task updated successfully', result).send(res);
     } catch (error: any) {
       return ApiError.handle(error, res);

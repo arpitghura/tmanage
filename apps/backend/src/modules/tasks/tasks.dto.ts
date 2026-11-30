@@ -1,4 +1,4 @@
-import { IsString } from 'class-validator';
+import { IsDateString, IsOptional, IsString } from 'class-validator';
 
 export class CreateTaskDto {
   @IsString()
@@ -7,6 +7,10 @@ export class CreateTaskDto {
   description!: string;
 
   status!: string;
+
+  @IsOptional()
+  @IsDateString()
+  dueDate?: string;
 }
 
 export class UpdateTaskDto {
@@ -17,5 +21,5 @@ export class UpdateTaskDto {
 
   status!: string;
 
-  assignee?: string[];
+  assignee?: string;
 }
